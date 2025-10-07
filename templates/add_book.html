@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Book</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 40px 60px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: #333;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        input[type="text"], input[type="number"], input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            border-color: #4a90e2;
+            box-shadow: 0 0 4px rgba(74,144,226,0.3);
+            outline: none;
+        }
+
+        button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #357ABD;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        a.back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #4a90e2;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        a.back-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9rem;
+            display: none;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>➕ Add a New Book</h2>
+
+        <form id="bookForm" method="post" action="/add_book" enctype="multipart/form-data">
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" required placeholder="e.g. Learn Python: A Practical Guide">
+            <p class="error" id="titleError">Title cannot be empty.</p>
+
+            <label for="author">Author:</label>
+            <input type="text" id="author" name="author" required placeholder="e.g. Mark Lutz">
+            <p class="error" id="authorError">Author name must contain only letters and spaces.</p>
+
+            <label for="pages">Pages:</label>
+            <input type="number" id="pages" name="pages" required placeholder="e.g. 500">
+            <p class="error" id="pagesError">Pages must be a positive number.</p>
+
+            <label for="file">Upload PDF:</label>
+            <input type="file" id="file" name="file" accept="application/pdf" required>
+            <p class="error" id="fileError">Please upload a valid PDF file.</p>
+
+            <button type="submit">Add Book</button>
+        </form>
+
+        <a href="/" class="back-link">← Back to Home</a>
+        <footer>Made with ❤️ using FastAPI</footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('bookForm');
+        const title = document.getElementById('title');
+        const author = document.getElementById('author');
+        const pages = document.getElementById('pages');
+        const file = document.getElementById('file');
+
+        const titleError = document.getElementById('titleError');
+        const authorError = document.getElementById('authorError');
+        const pagesError = document.getElementById('pagesError');
+        const fileError = document.getElementById('fileError');
+
+        const lettersOnly = /^[A-Za-z\s]+$/;
+        const titleAllowed = /^[A-Za-z0-9\s,:\-_'".!?()]+$/;
+
+        function validateTitle() {
+            const value = title.value.trim();
+            if (!value) {
+                titleError.textContent = "Title cannot be empty.";
+                titleError.style.display = "block";
+                return false;
+            }
+            if (!titleAllowed.test(value)) {
+                titleError.textContent = "Title can contain letters, numbers, spaces, commas, colons, and basic symbols.";
+                titleError.style.display = "block";
+                return false;
+            }
+            titleError.style.display = "none";
+            return true;
+        }
+
+
+        function validateAuthor() {
+            if (!lettersOnly.test(author.value.trim())) {
+                authorError.style.display = 'block';
+                return false;
+            }
+            authorError.style.display = 'none';
+            return true;
+        }
+
+        function validatePages() {
+            const value = Number(pages.value);
+            if (isNaN(value) || value <= 0) {
+                pagesError.style.display = 'block';
+                return false;
+            }
+            pagesError.style.display = 'none';
+            return true;
+        }
+
+        function validateFile() {
+            const uploaded = file.files[0];
+            if (!uploaded || uploaded.type !== "application/pdf") {
+                fileError.style.display = 'block';
+                return false;
+            }
+            fileError.style.display = 'none';
+            return true;
+        }
+
+        // Real-time validation
+        title.addEventListener('input', validateTitle);
+        author.addEventListener('input', validateAuthor);
+        pages.addEventListener('input', validatePages);
+        file.addEventListener('change', validateFile);
+
+        // Final validation before submit
+        form.addEventListener('submit', (event) => {
+            const valid =
+                validateTitle() &&
+                validateAuthor() &&
+                validatePages() &&
+                validateFile();
+
+            if (!valid) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

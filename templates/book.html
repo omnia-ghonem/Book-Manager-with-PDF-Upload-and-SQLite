@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ book.title }} — Details</title>
+    <style>
+      /* General body style similar to home page */
+      body { 
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; 
+        margin: 0; 
+        padding: 0; 
+        background-color: #f8f9fa; 
+        color: #333;
+      }
+
+      /* Main container */
+      .container { 
+        max-width: 800px; 
+        margin: 40px auto; 
+        padding: 0 20px;
+      }
+
+      a {
+        text-decoration: none;
+        color: #007bff;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Header */
+      h1 { 
+        font-size: 2rem; 
+        margin-bottom: 0.5rem; 
+        color: #222;
+      }
+
+      .meta { 
+        color: #777; 
+        font-size: 0.95rem; 
+        margin-bottom: 20px; 
+      }
+
+      /* Section cards */
+      section { 
+        background: #fff; 
+        padding: 20px; 
+        border-radius: 12px; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05); 
+        margin-bottom: 20px; 
+      }
+
+      section h3 { 
+        margin-top: 0; 
+        margin-bottom: 12px; 
+        color: #222; 
+      }
+
+      /* Button style */
+      .btn {
+        display: inline-block;
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: #007bff;
+        color: #fff;
+        font-weight: 500;
+        font-size: 0.95rem;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+      }
+
+      .btn:hover { 
+        background: #0056b3; 
+        transform: translateY(-2px);
+      }
+
+
+      .back:hover, .back-link:hover {
+        color: #222;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a class="back-link" href="/books">← Back to list</a>
+
+      <h1>{{ book.title }}</h1>
+      <div class="meta">
+        Author: <strong>{{ book.author }}</strong> &middot; Pages: <strong>{{ book.pages }}</strong>
+      </div>
+
+      <section>
+        <h3>Read this book</h3>
+        <a href="/files/pdf/{{ book.id }}.pdf" target="_blank" class="btn">
+          📖 Open Book
+        </a>
+      </section>
+
+    </div>
+  </body>
+</html>
